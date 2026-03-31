@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Taste Place Investment Ltd — Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0D0D0D;
+    --dark2: #161610;
+    --dark3: #1E1E16;
+    --cream: #F5EDD8;
+    --cream2: #EDE0C4;
+    --white: #FDFAF4;
+    --muted: #8A8070;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.95), transparent);
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(13,13,13,0.97); border-bottom: 1px solid rgba(201,168,76,0.15); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--cream); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--dark2);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(160deg, #0D0D0D 0%, #1A180E 50%, #0D0D0D 100%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero-line:nth-child(2) { width: 800px; height: 800px; animation-delay: 1s; opacity: 0.5; }
+  .hero-line:nth-child(3) { width: 400px; height: 400px; animation-delay: 2s; opacity: 0.7; }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.03); opacity: 0.2; }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 3rem;
+  }
+
+  .hero-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+    opacity: 0.6;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 0.4rem;
+  }
+  .btn:hover { background: var(--gold); color: var(--dark); }
+  .btn-filled { background: var(--gold); color: var(--dark); }
+  .btn-filled:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .section-desc {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  hr.gold-rule { border: none; border-top: 1px solid rgba(201,168,76,0.2); margin: 5rem 0; }
+
+  /* ─── ROOMS GRID ─── */
+  #rooms { background: var(--dark2); }
+
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .room-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .room-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.45);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .room-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #1a1a0f, #2a2510);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* SVG room illustrations */
+  .room-illustration {
+    width: 100%; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room-illustration::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, var(--dark3));
+  }
+
+  .room-body { padding: 1.5rem; }
+
+  .room-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .room-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .room-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .room-amenities {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .amenity-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .room-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 1rem;
+  }
+
+  .room-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+  .room-price span { font-size: 0.75rem; color: var(--muted); font-family: 'Montserrat', sans-serif; }
+
+  /* ─── WHATSAPP SECTION ─── */
+  #contact { background: var(--dark); }
+
+  .whatsapp-block {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    background: linear-gradient(135deg, #0f1a0d, #1a1a0d);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .wa-icon-wrap {
+    width: 90px; height: 90px; flex-shrink: 0;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(37,211,102,0.3);
+    animation: wa-glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes wa-glow {
+    0%, 100% { box-shadow: 0 0 30px rgba(37,211,102,0.25); }
+    50% { box-shadow: 0 0 60px rgba(37,211,102,0.5); }
+  }
+
+  .wa-icon {
+    width: 48px; height: 48px;
+    fill: white;
+  }
+
+  .wa-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .wa-text p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 420px;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: #25D366;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .wa-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+  /* ─── COMPLAINTS FORM ─── */
+  #feedback { background: var(--dark2); }
+
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .feedback-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    .whatsapp-block { padding: 2rem; }
+    .rooms-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-field { margin-bottom: 1.5rem; }
+
+  .form-field label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .form-field textarea { min-height: 130px; resize: vertical; }
+
+  .form-field select option { background: var(--dark3); }
+
+  .radio-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .radio-option {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .radio-option input[type="radio"] { accent-color: var(--gold); }
+  .radio-option:has(input:checked) { color: var(--gold); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--dark); }
+
+  .success-msg {
+    display: none;
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.3);
+    color: #25D366;
+    padding: 1rem 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-top: 1rem;
+  }
+
+  .side-info { }
+
+  .info-card {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .info-card p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .f-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3rem;
+    max-width: 500px; width: 100%;
+    position: relative;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.5rem;
+    background: none; border: none;
+    color: var(--muted); font-size: 1.5rem;
+    cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .modal .room-tag { margin-bottom: 1rem; }
+
+  .modal p {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.7; margin-bottom: 1.5rem;
+  }
+
+  .star-rating { color: var(--gold); font-size: 1.2rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Taste Place <span>Investment</span></a>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to</p>
+    <h1 class="hero-title">Taste Place<br/><em>Investment Ltd</em></h1>
+    <p class="hero-subtitle">Where Comfort Meets Elegance</p>
+    <div class="hero-divider"></div>
+    <a href="#rooms" class="btn btn-filled">View Our Rooms</a>
+    <a href="#contact" class="btn">Contact Us</a>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-inner">
+    <p class="section-label reveal">Accommodation</p>
+    <h2 class="section-title reveal">Our <em>Rooms</em> &amp; Suites</h2>
+    <p class="section-desc reveal">Each room is thoughtfully designed for your comfort and peace. Choose from our selection of premium accommodations.</p>
+
+    <div class="rooms-grid" id="roomsGrid">
+      <!-- Rooms injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label reveal">Reach Us</p>
+    <h2 class="section-title reveal">Book or Enquire <em>Directly</em></h2>
+    <p class="section-desc reveal">Get instant responses from our team. We are always available to assist you with bookings, enquiries, and special requests.</p>
+
+    <div class="whatsapp-block reveal">
+      <div class="wa-icon-wrap">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="wa-text">
+        <h3>Chat With Us on WhatsApp</h3>
+        <p>Send us a message directly and our team will respond promptly. Book a room, ask a question, or request special arrangements — we are here for you.</p>
+        <a class="wa-btn" href="https://wa.me/2349115368146?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20Taste%20Place%20Hotel." target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message Us Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="section-inner">
+    <p class="section-label reveal">Your Voice Matters</p>
+    <h2 class="section-title reveal">Complaints &amp; <em>Recommendations</em></h2>
+
+    <div class="feedback-grid">
+      <div class="form-side reveal">
+        <form id="feedbackForm" onsubmit="submitForm(event)">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input type="text" placeholder="e.g. Aminu Ibrahim" required />
+          </div>
+          <div class="form-field">
+            <label>Phone / Email</label>
+            <input type="text" placeholder="Your contact info" required />
+          </div>
+          <div class="form-field">
+            <label>Room Stayed In/Outlet Used</label>
+            <select>
+              <option value="">— Select a Room/Outlet —</option>
+              <option>Taste Classic Room</option>
+              <option>Taste Premium Room</option>
+              <option>Taste Deluxe Room</option>
+              <option>Taste Executive Suite</option>
+              <option>Taste Diplomatic Suite</option>
+              <option>Taste Annex Room</option>
+              <option>Taste Restaurant</option>
+              <option>Taste Bar</option>
+	      <option>Taste Gym</option>
+              <option>Taste Laudry</option>
+	       <option>Taste Saloon</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Type of Submission</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="type" value="complaint" checked /> Complaint
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="type" value="recommendation" /> Recommendation
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="type" value="compliment" /> Compliment
+              </label>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Your Message</label>
+            <textarea placeholder="Please describe your experience, suggestion, or concern in detail..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Submit Feedback</button>
+          <div class="success-msg" id="successMsg">✓ Thank you! Your feedback has been received.</div>
+        </form>
+      </div>
+
+      <div class="side-info reveal">
+        <div class="info-card">
+          <h4>Why Your Feedback Matters</h4>
+          <p>At Taste Place Investment Ltd, we are committed to delivering an exceptional experience. Your honest feedback helps us improve our services and maintain the highest standards of hospitality.</p>
+        </div>
+        <div class="info-card">
+          <h4>Response Commitment</h4>
+          <p>All complaints are reviewed within 24 hours. Recommendations are forwarded directly to our management team for consideration.</p>
+        </div>
+        <div class="info-card">
+          <h4>Confidentiality</h4>
+          <p>Your contact information is kept strictly confidential and used only to follow up on your submission if needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Taste Place Investment Ltd</div>
+  <p>© 2025 Taste Place Investment Ltd — All Rights Reserved</p>
+  <p style="margin-top:0.5rem; color: rgba(138,128,112,0.4);">Hospitality · Comfort · Excellence</p>
+</footer>
+
+<!-- ROOM MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <p class="room-tag" id="modalTag"></p>
+    <div class="star-rating" id="modalStars"></div>
+    <h3 id="modalName"></h3>
+    <p id="modalDesc"></p>
+    <div class="room-amenities" id="modalAmenities"></div>
+    <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+      <div class="room-price" id="modalPrice"></div>
+      <a id="modalWA" class="wa-btn" href="#" target="_blank" style="margin-top:0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book This Room
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── ROOM DATABASE ───
+const rooms = [
+  {
+    id: 1,
+    type: "Classic",
+    name: "Taste Classic Room",
+    desc: "A well appointed room perfect for solo travellers or short stays. Clean, comfortable, and equipped with all essentials for a restful night.",
+    price: "₦35,000",
+    perNight: true,
+    stars: 3,
+    amenities: ["Wi-Fi", "AC", "Smart TV", "Mini Bar", "Hot Shower",  "Room Service","24h Ligthing and Security"],
+    emoji: "🛏️",
+    bg: "linear-gradient(135deg, #1a1410, #2a1e10)"
+  },
+  {
+    id: 2,
+    type: "Premium",
+    name: "Taste Premium Room",
+    desc: "Elevated comfort with premium furnishings, a balcony view, and a refined atmosphere. Ideal for business travellers and weekend escapes.",
+    price: "₦45,000",
+    perNight: true,
+    stars: 4,
+    amenities: ["Wi-Fi", "AC", "Smart TV", "Mini Bar", "Room Service", "Hot Shower", "24h Ligthing and Security"],
+    emoji: "🛋️",
+    bg: "linear-gradient(135deg, #141a10, #1e2a10)"
+  },
+  {
+    id: 3,
+    type: "Deluxe",
+    name: "Taste Deluxe Room",
+    desc: "A luxurious room with a king sized bed, and panoramic views. Designed for those who expect nothing but the best.",
+    price: "₦60,000",
+    perNight: true,
+    stars: 5,
+    amenities: ["Wi-Fi", "AC", "Smart TV", "Mini Bar", "Hot Shower", "Room Service", "24h Ligthing and Security"],
+    emoji: "👑",
+    bg: "linear-gradient(135deg, #1a1510, #2a200d)"
+  },
+  {
+    id: 4,
+    type: "Executive",
+    name: "Taste Executive Suite",
+    desc: "A luxurious suite with a separate living area, king-sized bed, and panoramic views. Designed for those who expect nothing but the best.",
+    price: "₦80,000",
+    perNight: true,
+    stars: 5,
+    amenities: ["Wi-Fi", "AC", "Smart TV", "Mini Bar","Hot Shower", "Room Service", "24h Ligthing and Security"],
+    emoji: "🏛️",
+    bg: "linear-gradient(135deg, #1a1208, #2a1c0a)"
+  },
+  {
+    id: 5,
+    type: "Diplomatic",
+    name: "Taste Diplomatic Suite",
+    desc: "Spacious and welcoming, our Diplomatic Suite comfortably accommodates up to four guests with King size bed and a Kitchenet.",
+    price: "₦120,000",
+    perNight: true,
+    stars: 4,
+    amenities: ["Wi-Fi", "AC", "TV", "Kitchenet", "Hot Shower", "Extra Restroom", "24h Ligthing and Security"],
+    emoji: "🏠",
+    bg: "linear-gradient(135deg, #101a18, #0d1f1a)"
+  },
+  {
+    id: 6,
+    type: "Annex",
+    name: "Taste Annex Room",
+    desc: "Clean, affordable, and comfortable. The perfect choice for budget conscious travellers who still want a quality stay.",
+    price: "₦25,000",
+    perNight: true,
+    stars: 3,
+    amenities: ["Fan / AC", "TV", "Clean Bathroom", "24h Lighting and Security"],
+    emoji: "🏨",
+    bg: "linear-gradient(135deg, #181010, #201510)"
+  }
+];
+
+// ─── RENDER ROOMS ───
+function renderRooms() {
+  const grid = document.getElementById('roomsGrid');
+  grid.innerHTML = rooms.map(r => `
+    <div class="room-card reveal" onclick="openModal(${r.id})">
+      <div class="room-illustration" style="background:${r.bg}">
+        <span style="font-size:4.5rem; filter: drop-shadow(0 0 20px rgba(201,168,76,0.3))">${r.emoji}</span>
+      </div>
+      <div class="room-body">
+        <p class="room-tag">${r.type} Room</p>
+        <h3 class="room-name">${r.name}</h3>
+        <p class="room-desc">${r.desc.substring(0, 90)}...</p>
+        <div class="room-amenities">
+          ${r.amenities.slice(0,4).map(a => `<span class="amenity-tag">${a}</span>`).join('')}
+          ${r.amenities.length > 4 ? `<span class="amenity-tag">+${r.amenities.length - 4} more</span>` : ''}
+        </div>
+        <div class="room-footer">
+          <div class="room-price">${r.price} <span>/ night</span></div>
+          <span class="btn" style="padding:0.5rem 1rem; font-size:0.6rem;">View Details</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+// ─── MODAL ───
+function openModal(id) {
+  const r = rooms.find(x => x.id === id);
+  document.getElementById('modalTag').textContent = r.type + ' Room';
+  document.getElementById('modalStars').textContent = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+  document.getElementById('modalName').textContent = r.name;
+  document.getElementById('modalDesc').textContent = r.desc;
+  document.getElementById('modalPrice').innerHTML = r.price + ' <span style="font-size:0.75rem;color:var(--muted);font-family:Montserrat,sans-serif">/ night</span>';
+  document.getElementById('modalAmenities').innerHTML = r.amenities.map(a => `<span class="amenity-tag">${a}</span>`).join('');
+  const msg = encodeURIComponent(`Hello, I would like to book the ${r.name} at Taste Place Investment Ltd.`);
+  document.getElementById('modalWA').href = `https://wa.me/2349115368146?text=${msg}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── FORM ───
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('feedbackForm').reset();
+    btn.textContent = 'Submit Feedback';
+    btn.disabled = false;
+  }, 1200);
+}
+
+// ─── SCROLL REVEAL ───
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── INIT ───
+renderRooms();
+observeReveal();
+</script>
+</body>
+</html>
